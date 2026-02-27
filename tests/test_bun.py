@@ -1,36 +1,36 @@
 import pytest
 from praktikum.bun import Bun
-from tests.bun_test_data import BUN_CASES_COMMON, BUN_CASES_PRICE, BUN_PRICE_VARIATIONS
+from test_data.bun_test_data import (
+    BUN_NAME_CASES,
+    BUN_PRICE_CASES,
+    DEFAULT_BUN_NAME,
+    DEFAULT_BUN_PRICE,
+)
 
 
 class TestBun:
     """Тесты для класса Bun"""
 
-    # 1. Тест инициализации булочки с разными параметрами
-    @pytest.mark.parametrize("name,price", BUN_CASES_COMMON)
-    def test_bun_initialization(self, name, price):
-        bun = Bun(name, price)
-        assert bun.name == name
-        assert bun.price == price
+    # Тест метода get_name (меняется только name)
+    @pytest.mark.parametrize("name", BUN_NAME_CASES)
+    def test_get_name_returns_correct_name(self, name):
+        """Проверяет, что get_name возвращает корректное имя"""
+        bun = Bun(name, DEFAULT_BUN_PRICE)
+        assert bun.get_name() == name
 
-    # 2. Тест получения названия булочки
-    @pytest.mark.parametrize("name,price", BUN_CASES_COMMON)
-    def test_get_name(self, name, price):
-        bun = Bun(name, price)
-        result = bun.get_name()
-        assert result == name
-        assert isinstance(result, str)
+    def test_get_name_returns_string(self):
+        """Проверяет, что get_name возвращает строку"""
+        bun = Bun(DEFAULT_BUN_NAME, DEFAULT_BUN_PRICE)
+        assert isinstance(bun.get_name(), str)
 
-    # 3. Тест получения цены булочки
-    @pytest.mark.parametrize("name,price", BUN_CASES_PRICE)
-    def test_get_price(self, name, price):
-        bun = Bun(name, price)
-        result = bun.get_price()
-        assert result == price
-        assert isinstance(result, (int, float))
-
-    # 4. Тест булочки с разными ценами
-    @pytest.mark.parametrize("price", BUN_PRICE_VARIATIONS)
-    def test_bun_price_variations(self, price):
-        bun = Bun("test bun", price)
+    # Тест метода get_price (меняется только price)
+    @pytest.mark.parametrize("price", BUN_PRICE_CASES)
+    def test_get_price_returns_correct_price(self, price):
+        """Проверяет, что get_price возвращает корректную цену"""
+        bun = Bun(DEFAULT_BUN_NAME, price)
         assert bun.get_price() == price
+
+    def test_get_price_returns_number(self):
+        """Проверяет, что get_price возвращает число"""
+        bun = Bun(DEFAULT_BUN_NAME, DEFAULT_BUN_PRICE)
+        assert isinstance(bun.get_price(), (int, float))
